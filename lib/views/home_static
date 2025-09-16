@@ -1,0 +1,133 @@
+import 'package:flutter/material.dart';
+import '../widgets/movieCart.dart';
+
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black,
+      appBar: AppBar(
+        toolbarHeight: 120,
+        title: const Text(
+          "MOVIES",
+          style: TextStyle(
+            fontSize: 50,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
+        ),
+        centerTitle: true,
+        backgroundColor: Colors.deepPurpleAccent,
+      ),
+      body: Column(
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              
+              children: const [
+                Text("TOUS",
+                    style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.deepPurpleAccent)),
+                Text("WESTERN",
+                    style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.deepPurpleAccent)),
+                Text("HORREUR",
+                    style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.deepPurpleAccent)),
+                Text("COMEDIE",
+                    style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.deepPurpleAccent)),
+              ],
+            ),
+          ),
+
+          Container(
+            
+            child: Stack(
+
+              children: [
+ Image.asset(
+              'assets/images/mario.webp',
+              width: double.infinity,
+              height: 200,
+              fit: BoxFit.cover,
+            ),
+            const Positioned(
+              top:170,
+              right:10,
+        child: Icon(Icons.play_circle, size: 32, color: Colors.white),
+            )
+              ],
+            )
+          ),
+
+          Expanded(
+            child: ListView(
+              
+              children: [
+                const SizedBox(height: 16),
+
+               const SizedBox(height: 16),
+MovieCart(
+  image: 'assets/images/superman.webp',
+  titre: 'Man of Tomorrow',
+  description: "Superman entreprend un voyage pour réconcilier son héritage kryptonien avec son dévouement à l’humanité.",
+),
+const SizedBox(height: 16),
+const Divider(color: Colors.grey, indent: 12, endIndent: 12),
+
+MovieCart(
+  image: 'assets/images/spiderman.webp',
+  titre: 'Spiderman',
+  description: "Un lycéen ordinaire devient un héros masqué et protège New York grâce à ses nouveaux pouvoirs.",
+),
+const SizedBox(height: 16),
+const Divider(color: Colors.grey, indent: 12, endIndent: 12),
+
+MovieCart(
+  image: 'assets/images/black_panther.webp',
+  titre: 'Black Panther',
+  description: "T’Challa prend le trône du Wakanda et défend son royaume en tant que Black Panther.",
+),
+
+              ],
+            ),
+          ),
+        ],
+      ),
+
+  bottomNavigationBar: BottomNavigationBar(
+    backgroundColor: Colors.white,
+    selectedItemColor: Colors.deepPurpleAccent,
+    unselectedItemColor: Colors.deepPurpleAccent,
+    type: BottomNavigationBarType.fixed,
+    items: const [
+      BottomNavigationBarItem(
+        icon: Icon(Icons.movie_creation_outlined),
+        label: '',
+      ),
+      BottomNavigationBarItem(
+        icon: Icon(Icons.home),
+        label: '',
+      ),
+      BottomNavigationBarItem(
+        icon: Icon(Icons.person),
+        label: '',
+      ),
+    ],
+  ),
+    );
+  }
+}
